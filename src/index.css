@@ -1,0 +1,34 @@
+:root {
+  /* Paleta de cores: predominante branco, medio azul, minimo verde */
+  --cor-branco: #ffffff;
+  --cor-fundo: #f8fafc;
+  --cor-azul: #2563eb;
+  --cor-azul-hover: #1d4ed8;
+  --cor-azul-claro: #dbeafe;
+  --cor-verde: #16a34a;
+  --cor-verde-claro: #dcfce7;
+  --cor-texto: #111827;
+  --cor-texto-suave: #6b7280;
+  --cor-borda: #e5e7eb;
+  --cor-sombra: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}

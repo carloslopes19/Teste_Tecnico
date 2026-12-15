@@ -1,10 +1,15 @@
-import { useUsers } from "./hooks/useUsers";
+import { Navigate, Route, Routes } from 'react-router'
+import Login from '@/pages/Login/Login'
+import UserDetail from './pages/UserDetail/UserDetail'
+import Dashboard from './pages/Dashboard/dashboard'
 
 export default function App() {
-  const { data: users, isLoading, isError } = useUsers()
-
-  if (isLoading) { return <p>Carregando...</p> }
-  if (isError) { return <p>Erro ao carregar usuários.</p> }
-
-  return <p>{users?.length} usuarios carregados</p>
+  return (
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/users/:id" element={<UserDetail />} />
+      <Route path="" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
 }
