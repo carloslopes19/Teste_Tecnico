@@ -35,3 +35,12 @@
   text-align: center;
   color: var(--cor-texto-suave);
 }
+
+.listSection {
+  margin-top: 40px;
+}
+
+.subtitle {
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+}
