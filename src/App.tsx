@@ -1,11 +1,10 @@
-export default function App() {
-  
-  return (
-    <div>
-      <h1>
-        Hello World!
-      </h1>
+import { useUsers } from "./hooks/useUsers";
 
-    </div>
-  ) 
+export default function App() {
+  const { data: users, isLoading, isError } = useUsers()
+
+  if (isLoading) { return <p>Carregando...</p> }
+  if (isError) { return <p>Erro ao carregar usuários.</p> }
+
+  return <p>{users?.length} usuarios carregados</p>
 }
