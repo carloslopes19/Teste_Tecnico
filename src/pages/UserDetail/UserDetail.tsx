@@ -1,7 +1,10 @@
+import { useParams } from "react-router"
+
 export default function UserDetail() {
+    
+const { id } = useParams()
+
     return (
-        <div>
-            <h1>Detalhes do Usuário</h1>
-        </div>
+        <h1>Detalhes do Usuário {id}</h1>
     )
 }

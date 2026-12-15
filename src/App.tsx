@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
 import Login from '@/pages/Login/Login'
 import UserDetail from './pages/UserDetail/UserDetail'
-import Dashboard from './pages/Dashboard/dashboard'
+import Dashboard from './pages/Dashboard/Dashboard'
 
 export default function App() {
   return (
