@@ -1,0 +1,28 @@
+.skeleton {
+  display: block;
+  max-width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--cor-borda) 25%,
+    var(--cor-fundo) 50%,
+    var(--cor-borda) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Quem configurou o sistema para reduzir animações vê o bloco parado */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

@@ -50,3 +50,9 @@
   font-size: 0.875rem;
   color: var(--cor-texto-suave);
 }
+
+.skeletonRows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

@@ -10,9 +10,11 @@ import { useUserFilters } from '@/hooks/useUserFilters'
 import { filterUsers, getUniqueValues } from '@/utils/filterUsers'
 import { UserFilters } from '@/components/UsersFilter/UsersFilter'
 import { UserCharts } from '@/components/Charts/UserCharts'
+import { ErrorState } from '@/components/ErrorState/ErrorState'
+import { DashboardSkeleton } from './DashboardSkeleton'
 
 export default function Dashboard() {
-  const { data: users, isLoading, isError } = useUsers()
+  const { data: users, isLoading, isError, refetch, isFetching } = useUsers()
 
   const stats = useMemo(() => getUserStats(users ?? []), [users])  
 
@@ -30,14 +32,14 @@ export default function Dashboard() {
   )
 
   if (isLoading) {
-    return <p className={styles.message}>Carregando...</p>
+    return <DashboardSkeleton />
   }
-
-  if (isError) {
+  
+ if (isError) {
     return (
-      <p className={styles.message}>
-        Não foi possível carregar os dados. Tente novamente mais tarde.
-      </p>
+      <main className={styles.page}>
+        <ErrorState onRetry={() => refetch()} isRetrying={isFetching} />
+      </main>
     )
   }
 

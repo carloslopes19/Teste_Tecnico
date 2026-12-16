@@ -1,5 +1,5 @@
 import { useLocation, useNavigate, useParams } from 'react-router'
-import { ArrowLeft, Building2, Contact, CreditCard, MapPin, UserRound } from 'lucide-react'
+import { ArrowLeft, Building2, Contact, CreditCard, MapPin, UserRound, UserX } from 'lucide-react'
 import { useUser } from '@/hooks/useUser'
 import { ApiError } from '@/services/api'
 import { InfoSection } from '@/components/InfoSection/InfoSection'
@@ -13,6 +13,8 @@ import {
   maskCardNumber,
 } from '@/utils/format'
 import styles from './UserDetail.module.css'
+import { ErrorState } from '@/components/ErrorState/ErrorState'
+import { Skeleton } from '@/components/Skeleton/Skeleton'
 
 export default function UserDetail() {
   const { id } = useParams()
@@ -21,7 +23,7 @@ export default function UserDetail() {
 
   const navigate = useNavigate()
   const location = useLocation()
-  const { data: user, isLoading, isError, error } = useUser(userId)
+  const { data: user, isLoading, isError, error, refetch, isFetching } = useUser(userId)
 
   // Se a pessoa abriu o link direto, não há página anterior no app:
   // nesse caso, "Voltar" leva ao Dashboard.
@@ -46,26 +48,44 @@ export default function UserDetail() {
     return (
       <main className={styles.page}>
         {backButton}
-        <p className={styles.message}>Usuário não encontrado.</p>
+        <ErrorState
+          icon={UserX}
+          title="Usuário não encontrado."
+          message="Verifique o link ou volte para a lista de funcionários."
+        />
       </main>
     )
   }
 
   if (isLoading) {
     return (
-      <main className={styles.page}>
-        <p className={styles.message}>Carregando...</p>
+      <main className={styles.page} aria-busy="true">
+        <p className="sr-only" role="status">
+          Carregando usuário...
+        </p>
+
+        <div className={styles.header}>
+          <Skeleton width={96} height={96} radius={999} />
+          <div className={styles.skeletonText}>
+            <Skeleton width={220} height={28} />
+            <Skeleton width={160} height={16} />
+          </div>
+        </div>
+
+        <div className={styles.sections}>
+          {Array.from({ length: 5 }, (_, index) => (
+            <Skeleton key={index} height={180} radius={12} />
+          ))}
+        </div>
       </main>
     )
   }
 
-  if (isError || !user) {
+ if (isError || !user) {
     return (
       <main className={styles.page}>
         {backButton}
-        <p className={styles.message}>
-          Não foi possível carregar os dados. Tente novamente mais tarde.
-        </p>
+        <ErrorState onRetry={() => refetch()} isRetrying={isFetching} />
       </main>
     )
   }
