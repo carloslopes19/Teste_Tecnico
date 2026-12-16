@@ -12,8 +12,13 @@ import { UserFilters } from '@/components/UsersFilter/UsersFilter'
 import { UserCharts } from '@/components/Charts/UserCharts'
 import { ErrorState } from '@/components/ErrorState/ErrorState'
 import { DashboardSkeleton } from './DashboardSkeleton'
+import { useNavigate } from 'react-router'
+import { LogOut } from 'lucide-react'
 
 export default function Dashboard() {
+
+  const navigate = useNavigate()
+
   const { data: users, isLoading, isError, refetch, isFetching } = useUsers()
 
   const stats = useMemo(() => getUserStats(users ?? []), [users])  
@@ -49,7 +54,13 @@ export default function Dashboard() {
 
   return (
     <main className={styles.page}>
-      <h1 className={styles.title}>Dashboard</h1>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Dashboard</h1>
+        <button type="button" className={styles.logoutButton} onClick={() => navigate('/')}>
+          <LogOut size={16} aria-hidden />
+          Sair
+        </button>
+      </header>
 
       <section className={styles.grid} aria-label="Indicadores">
         <StatCard icon={Users} label="Total de usuários" value={stats.total} />

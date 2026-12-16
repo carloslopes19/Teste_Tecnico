@@ -56,3 +56,39 @@
   flex-direction: column;
   gap: 8px;
 }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.header .title {
+  margin-bottom: 0;
+}
+
+.logoutButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-branco);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logoutButton:hover {
+  background: var(--cor-azul-claro);
+}
+
+.logoutButton:focus-visible {
+  outline: 2px solid var(--cor-azul);
+  outline-offset: 2px;
+}
