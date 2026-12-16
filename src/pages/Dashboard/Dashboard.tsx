@@ -9,6 +9,7 @@ import { UsersTable } from '@/components/UsersTable/UsersTable'
 import { useUserFilters } from '@/hooks/useUserFilters'
 import { filterUsers, getUniqueValues } from '@/utils/filterUsers'
 import { UserFilters } from '@/components/UsersFilter/UsersFilter'
+import { UserCharts } from '@/components/Charts/UserCharts'
 
 export default function Dashboard() {
   const { data: users, isLoading, isError } = useUsers()
@@ -65,6 +66,10 @@ export default function Dashboard() {
           value={stats.youngest ? getFullName(stats.youngest) : '-'}
           detail={stats.youngest ? `${stats.youngest.age} anos` : undefined}
         />
+      </section>
+      <section className={styles.listSection}>
+        <h2 className={styles.subtitle}>Estatísticas</h2>
+        <UserCharts users={users ?? []} />
       </section>
    <section className={styles.listSection}>
         <h2 className={styles.subtitle}>Funcionários</h2>

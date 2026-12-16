@@ -1,4 +1,4 @@
-import type { User } from '@/types/user'
+import type { Gender, User } from '@/types/user'
 
 export interface UserStats {
   total: number
@@ -30,4 +30,36 @@ export function getUserStats(users: User[]): UserStats {
     oldest,
     youngest,
   }
+}
+
+function averageAge(users: User[]): number {
+  if (users.length === 0) return 0
+  return users.reduce((sum, user) => sum + user.age, 0) / users.length
+}
+
+export function getAverageAgeByGender(users: User[]): Record<Gender, number> {
+  return {
+    male: averageAge(users.filter((user) => user.gender === 'male')),
+    female: averageAge(users.filter((user) => user.gender === 'female')),
+  }
+}
+
+export interface CompanyCount {
+  company: string
+  count: number
+}
+
+// As empresas com mais funcionários (a API tem 135 empresas; mostrar todas não é legível)
+export function getTopCompanies(users: User[], limit = 10): CompanyCount[] {
+  const counts = new Map<string, number>()
+
+  for (const user of users) {
+    const name = user.company.name
+    counts.set(name, (counts.get(name) ?? 0) + 1)
+  }
+
+  return [...counts]
+    .map(([company, count]) => ({ company, count }))
+    .sort((a, b) => b.count - a.count || a.company.localeCompare(b.company, 'pt-BR'))
+    .slice(0, limit)
 }

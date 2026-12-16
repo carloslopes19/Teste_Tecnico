@@ -1,0 +1,35 @@
+/* mobile: 1 gráfico por linha */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* tablet/desktop: os dois menores lado a lado, empresas embaixo ocupando tudo */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fullWidth {
+    grid-column: 1 / -1;
+  }
+}
+
+.card {
+  min-width: 0;
+  padding: 20px;
+  background: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  box-shadow: var(--cor-sombra);
+}
+
+.title {
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+
+.chartArea {
+  position: relative;
+}
