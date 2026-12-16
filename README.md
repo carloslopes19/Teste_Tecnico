@@ -12,19 +12,19 @@ Aplicação web para consulta e gerenciamento de funcionários, desenvolvida com
 |---|---|
 | ![Filtros](docs/screenshots/filtros.png) | ![Detalhes](docs/screenshots/detalhes.png) |
 
-| Estatísticas | Mobile |
+| Estatísticas | Erro na API |
 |---|---|
-| ![Gráficos](docs/screenshots/graficos.png) | ![Mobile](docs/screenshots/mobile.png) |
+| ![Gráficos](docs/screenshots/graficos.png) | ![Erro](docs/screenshots/erro.png) |
 
-| Erro na API |
-|---|
-| ![Erro](docs/screenshots/erro.png) |
+| Mobile: Dashboard | Mobile: listagem em cards |
+|---|---|
+| <img src="docs/screenshots/mobile.png" alt="Dashboard no celular" width="300" /> | <img src="docs/screenshots/mobile-tabela.png" alt="Listagem no celular" width="300" /> |
 
 ## Funcionalidades
 
 - **Login:** valida se e-mail e senha foram preenchidos e redireciona para o Dashboard. Não há autenticação real, como o desafio pede.
 - **Indicadores:** total de usuários, homens, mulheres, média de idade, usuário mais velho e mais novo.
-- **Listagem:** tabela com foto, nome, username, e-mail, telefone, empresa, cargo, cidade, estado, sexo e idade.
+- **Listagem:** tabela com foto, nome, username, e-mail, telefone, empresa, cargo, cidade, estado, sexo e idade, com **paginação de 30 por página**.
 - **Pesquisa:** por nome, sobrenome, e-mail ou empresa, sem recarregar a página. Ignora acentos e maiúsculas.
 - **Filtros:** sexo, faixa de idade, empresa e estado, que podem ser usados ao mesmo tempo.
 - **Ordenação:** por nome, idade, empresa ou cidade, em ordem crescente ou decrescente.
@@ -84,6 +84,7 @@ src/
 │   ├── Charts/          # Gráficos (configuração do Chart.js, card e gráficos)
 │   ├── ErrorState/      # Mensagem de erro com "Tentar novamente"
 │   ├── InfoSection/     # Seção de rótulo/valor da página de detalhes
+│   ├── Pagination/      # Navegação entre as páginas da tabela
 │   ├── Skeleton/        # Bloco de carregamento animado
 │   ├── StatCard/        # Card de indicador
 │   ├── UsersFilter/     # Pesquisa, filtros e ordenação
@@ -122,13 +123,18 @@ Por padrão, `GET /users` devolve só **30 de 208** usuários. Com `limit=0`, a 
 ### Pesquisa, filtros e ordenação no navegador
 A lista completa é baixada uma vez e filtrada no cliente por uma função pura (`utils/filterUsers.ts`). A API não permite combinar vários filtros numa chamada, e com 208 registros filtrar localmente é instantâneo, sem novas requisições e sem recarregar a página.
 
-### Filtros guardados na URL (nuqs)
-A pesquisa, os filtros e a ordenação ficam na URL (por exemplo, `/dashboard?gender=female&minAge=30&sort=age`). Com isso:
+### Filtros e página guardados na URL (nuqs)
+A pesquisa, os filtros, a ordenação e a página atual ficam na URL (por exemplo, `/dashboard?gender=female&minAge=30&sort=age&page=2`). Com isso:
 - os filtros continuam depois de um F5;
 - dá para compartilhar um link já filtrado;
-- ao voltar da página de detalhes, os filtros estão do mesmo jeito.
+- ao voltar da página de detalhes, os filtros e a página estão do mesmo jeito.
 
 Valores inválidos na URL (por exemplo, `?sort=banana`) são ignorados e substituídos pelo padrão.
+
+### Tabela com colunas agrupadas e paginação
+Para a tabela ficar legível, os 11 campos pedidos foram organizados em 6 colunas, juntando o que é relacionado: foto, nome e @username; e-mail e telefone; empresa e cargo; cidade e estado. Todos os campos continuam visíveis. O sexo aparece como etiqueta colorida, com as mesmas cores dos gráficos. No celular, cada linha vira um card, em vez de uma tabela que rola para o lado.
+
+A paginação mostra **30 funcionários por página** e é aplicada depois da filtragem e da ordenação (filtrar → ordenar → paginar). Ordenar por idade, por exemplo, ordena todos os 208, e não só os 30 da página. Qualquer mudança de filtro volta para a página 1, e uma página inválida na URL (por exemplo, `?page=99`) é corrigida para a última página que existe.
 
 ### Cache com React Query
 - A lista é buscada uma vez e compartilhada entre indicadores, gráficos e tabela, sem requisições duplicadas.
@@ -148,7 +154,7 @@ Os componentes foram escritos do zero, com CSS Modules e variáveis CSS no `inde
 A API tem **135 empresas diferentes**, e 81 delas têm só um funcionário. Um gráfico com 135 barras seria ilegível, então ele mostra as **10 empresas com mais funcionários**, em barras horizontais para que os nomes fiquem legíveis.
 
 ### Indicadores e gráficos consideram todos os usuários
-Os cards e os gráficos mostram o panorama geral dos 208 funcionários. Os filtros afetam só a tabela, que mostra "Mostrando X de 208 funcionários".
+Os cards e os gráficos mostram o panorama geral dos 208 funcionários. Os filtros afetam só a tabela, que mostra, por exemplo, "Mostrando 1–30 de 48 funcionários".
 
 ### Dados bancários: campo "Banco"
 A API **não informa o nome do banco**: o objeto `bank` traz `cardType`, `cardNumber`, `cardExpire`, `currency` e `iban`. O campo "Banco" exibe a bandeira do cartão (`cardType`, por exemplo Visa ou Mastercard). O número do cartão nunca aparece completo, só os 4 últimos dígitos: `•••• •••• •••• 5044`.
@@ -160,8 +166,8 @@ A API envia datas como `"1996-5-30"`, sem zero à esquerda. Esse formato não é
 O Dashboard e a página de detalhes são carregados com `React.lazy`. O Chart.js, que é a biblioteca mais pesada, só é baixado ao entrar no Dashboard, e a tela de login abre mais rápido.
 
 ### Acessibilidade
-- Labels ligados aos campos e mensagens de erro anunciadas por leitores de tela (`aria-invalid`, `role="alert"`);
-- Linhas da tabela acessíveis por teclado (Tab + Enter);
+- Labels ligados aos campos do login e dos filtros, e mensagens de erro da API anunciadas por leitores de tela (`role="alert"`);
+- Linhas da tabela acessíveis por teclado (Tab + Enter), e página atual da paginação indicada com `aria-current`;
 - Gráficos com descrição textual (`aria-label`) dos dados;
 - Skeletons com aviso de "Carregando" para leitores de tela;
 - Animações desligadas para quem ativou "reduzir movimento" no sistema.
@@ -173,5 +179,5 @@ O histórico segue o padrão [Conventional Commits](https://www.conventionalcomm
 
 - Testes automatizados (Vitest + Testing Library) para as funções de `utils/` e para os componentes;
 - Proteger as rotas do Dashboard e dos detalhes com um login simulado guardado na sessão;
-- Paginação ou virtualização da tabela, caso o volume de dados cresça;
+- Paginação no servidor (`limit`/`skip` da API), caso o volume de dados cresça muito;
 - Tema escuro.
