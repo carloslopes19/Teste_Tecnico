@@ -6,11 +6,27 @@ import { getFullName } from '@/utils/format'
 import { StatCard } from '@/components/StatCard/StatCard'
 import styles from './Dashboard.module.css'
 import { UsersTable } from '@/components/UsersTable/UsersTable'
+import { useUserFilters } from '@/hooks/useUserFilters'
+import { filterUsers, getUniqueValues } from '@/utils/filterUsers'
+import { UserFilters } from '@/components/UsersFilter/UsersFilter'
 
 export default function Dashboard() {
   const { data: users, isLoading, isError } = useUsers()
 
-  const stats = useMemo(() => getUserStats(users ?? []), [users])
+  const stats = useMemo(() => getUserStats(users ?? []), [users])  
+
+  const { filters, setFilters, clearFilters } = useUserFilters()
+
+  const filteredUsers = useMemo(() => filterUsers(users ?? [], filters), [users, filters])
+
+  const companies = useMemo(
+    () => getUniqueValues(users ?? [], (user) => user.company.name),
+    [users],
+  )
+  const states = useMemo(
+    () => getUniqueValues(users ?? [], (user) => user.address.state),
+    [users],
+  )
 
   if (isLoading) {
     return <p className={styles.message}>Carregando...</p>
@@ -50,9 +66,22 @@ export default function Dashboard() {
           detail={stats.youngest ? `${stats.youngest.age} anos` : undefined}
         />
       </section>
-      <section className={styles.listSection}>
+   <section className={styles.listSection}>
         <h2 className={styles.subtitle}>Funcionários</h2>
-        <UsersTable users={users ?? []} />
+
+        <UserFilters
+          filters={filters}
+          onChange={setFilters}
+          onClear={clearFilters}
+          companies={companies}
+          states={states}
+        />
+
+        <p className={styles.resultCount} aria-live="polite">
+          Mostrando {filteredUsers.length} de {users?.length ?? 0} funcionários
+        </p>
+
+        <UsersTable users={filteredUsers} />
       </section>
     </main>
   )

@@ -44,3 +44,9 @@
   margin-bottom: 16px;
   font-size: 1.25rem;
 }
+
+.resultCount {
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}
