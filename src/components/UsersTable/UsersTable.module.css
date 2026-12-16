@@ -1,37 +1,189 @@
-.page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px 16px;
+.wrapper {
+  overflow-x: auto;
+  background: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  box-shadow: var(--cor-sombra);
 }
 
-.title {
-  margin-bottom: 24px;
-  font-size: 1.75rem;
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
 }
 
-/* mobile primeiro: 1 coluna */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+.table th {
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto-suave);
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-borda);
 }
 
-/* tablet: 2 colunas */
-@media (min-width: 600px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.table td {
+  padding: 12px 16px;
+  vertical-align: middle;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--cor-borda);
 }
 
-/* desktop: 3 colunas */
-@media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.row {
+  cursor: pointer;
+  transition: background 0.15s;
 }
 
-.message {
+.row:last-child td {
+  border-bottom: none;
+}
+
+.row:hover {
+  background: var(--cor-fundo);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--cor-azul);
+  outline-offset: -2px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--cor-azul-claro);
+  background: var(--cor-fundo);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.primary {
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.secondary {
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
+
+.table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.male {
+  background: var(--cor-azul-claro);
+  color: var(--cor-azul);
+}
+
+.female {
+  background: var(--cor-verde-claro);
+  color: var(--cor-verde);
+}
+
+.empty {
   padding: 48px 16px;
   text-align: center;
   color: var(--cor-texto-suave);
+  background: var(--cor-branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+}
+
+/* ---------- Mobile: cada linha vira um card ---------- */
+@media (max-width: 767px) {
+  .wrapper {
+    overflow: visible;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+
+  .row {
+    margin-bottom: 12px;
+    padding: 16px;
+    background: var(--cor-branco);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    box-shadow: var(--cor-sombra);
+  }
+
+  .table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 6px 0;
+    border-bottom: none;
+    text-align: right;
+    white-space: normal;
+  }
+
+  /* o nome do campo aparece à esquerda, vindo do data-label */
+  .table td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+    text-align: left;
+  }
+
+  /* a primeira célula (foto + nome) é o "cabeçalho" do card */
+  .table td:first-child {
+    display: block;
+    margin-bottom: 6px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--cor-borda);
+    text-align: left;
+  }
+
+  .table td:first-child::before {
+    content: none;
+  }
+
+  .table td .stack {
+    align-items: flex-end;
+    overflow-wrap: anywhere;
+  }
+
+  .table td:first-child .stack {
+    align-items: flex-start;
+  }
 }

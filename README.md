@@ -1,75 +1,177 @@
-# React + TypeScript + Vite
+# Painel de Funcionários
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web para consulta e gerenciamento de funcionários, desenvolvida como desafio técnico para a vaga de estágio. Os dados vêm da API pública [DummyJSON](https://dummyjson.com/users).
 
-Currently, two official plugins are available:
+## Telas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Login | Dashboard |
+|---|---|
+| ![Login](docs/screenshots/login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
 
-## React Compiler
+| Listagem com filtros | Detalhes do usuário |
+|---|---|
+| ![Filtros](docs/screenshots/filtros.png) | ![Detalhes](docs/screenshots/detalhes.png) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Estatísticas | Mobile |
+|---|---|
+| ![Gráficos](docs/screenshots/graficos.png) | ![Mobile](docs/screenshots/mobile.png) |
 
-## Expanding the ESLint configuration
+| Erro na API |
+|---|
+| ![Erro](docs/screenshots/erro.png) |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Funcionalidades
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Login:** valida se e-mail e senha foram preenchidos e redireciona para o Dashboard. Não há autenticação real, como o desafio pede.
+- **Indicadores:** total de usuários, homens, mulheres, média de idade, usuário mais velho e mais novo.
+- **Listagem:** tabela com foto, nome, username, e-mail, telefone, empresa, cargo, cidade, estado, sexo e idade.
+- **Pesquisa:** por nome, sobrenome, e-mail ou empresa, sem recarregar a página. Ignora acentos e maiúsculas.
+- **Filtros:** sexo, faixa de idade, empresa e estado, que podem ser usados ao mesmo tempo.
+- **Ordenação:** por nome, idade, empresa ou cidade, em ordem crescente ou decrescente.
+- **Detalhes:** dados pessoais, contato, endereço, empresa e dados bancários, com o cartão mascarado (só os 4 últimos dígitos aparecem).
+- **Estatísticas:** gráficos de usuários por sexo, usuários por empresa e média de idade por sexo.
+- **Responsividade:** desktop, tablet e mobile.
+- **Tratamento de erros:** mensagem amigável quando a API está indisponível, com o botão "Tentar novamente".
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tecnologias
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Tecnologia | Para quê |
+|---|---|
+| **React 19 + TypeScript** | Interface e tipagem estática |
+| **Vite** | Servidor de desenvolvimento e build |
+| **TanStack Query (React Query)** | Requisições à API, cache e estados de carregamento e erro |
+| **React Router** | Navegação entre as páginas |
+| **nuqs** | Guardar pesquisa, filtros e ordenação na URL |
+| **Chart.js + react-chartjs-2** | Gráficos |
+| **lucide-react** | Ícones |
+| **CSS Modules** | Estilos isolados por componente |
 
+## Como executar
+
+### Pré-requisitos
+- [Node.js](https://nodejs.org/) **20.19 ou superior** (ou 22.12+)
+- npm (já vem com o Node)
+
+### Passo a passo
+
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/carloslopes19/Teste_Tecnico.git
+cd Teste_Tecnico
+
+# 2. Instalar as dependências
+npm install
+
+# 3. Rodar em modo de desenvolvimento
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Acesse **http://localhost:5173**. Na tela de login, preencha qualquer e-mail e senha.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Outros comandos
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Comando | O que faz |
+|---|---|
+| `npm run build` | Checa os tipos e gera a versão de produção em `dist/` |
+| `npm run preview` | Serve a versão de produção localmente |
+| `npm run lint` | Analisa o código com o ESLint |
+
+## Estrutura de pastas
 
 ```
+src/
+├── components/          # Componentes reutilizáveis
+│   ├── Charts/          # Gráficos (configuração do Chart.js, card e gráficos)
+│   ├── ErrorState/      # Mensagem de erro com "Tentar novamente"
+│   ├── InfoSection/     # Seção de rótulo/valor da página de detalhes
+│   ├── Skeleton/        # Bloco de carregamento animado
+│   ├── StatCard/        # Card de indicador
+│   ├── UsersFilter/     # Pesquisa, filtros e ordenação
+│   └── UsersTable/      # Tabela de usuários
+├── hooks/               # useUsers, useUser, useUserFilters e chaves do cache
+├── pages/
+│   ├── Login/
+│   ├── Dashboard/       # Indicadores, gráficos e listagem
+│   └── UserDetail/
+├── services/
+│   └── api.ts           # Toda a comunicação com a API
+├── types/               # Tipos do usuário e dos filtros
+├── utils/               # Funções puras: estatísticas, filtros, formatação, validação
+├── App.tsx              # Rotas
+├── main.tsx             # Providers (React Query, Router, nuqs)
+└── index.css            # Variáveis de cor e estilos globais
+```
+
+A estrutura segue a sugerida no desafio, com duas adaptações: `api.js` virou `api.ts` por causa do TypeScript, e foi criada a pasta `types/` para os tipos compartilhados.
+
+O código está organizado em camadas, e cada uma tem uma responsabilidade só:
+
+```
+Página  →  Hook (cache, carregamento, erro)  →  Service (fetch)  →  API
+   ↓
+Componentes (só exibem o que recebem por props)
+   ↓
+utils/ (cálculos puros, sem React)
+```
+
+## Decisões técnicas
+
+### Busca de todos os usuários com `?limit=0`
+Por padrão, `GET /users` devolve só **30 de 208** usuários. Com `limit=0`, a API devolve todos. Sem isso, os indicadores e os gráficos estariam errados.
+
+### Pesquisa, filtros e ordenação no navegador
+A lista completa é baixada uma vez e filtrada no cliente por uma função pura (`utils/filterUsers.ts`). A API não permite combinar vários filtros numa chamada, e com 208 registros filtrar localmente é instantâneo, sem novas requisições e sem recarregar a página.
+
+### Filtros guardados na URL (nuqs)
+A pesquisa, os filtros e a ordenação ficam na URL (por exemplo, `/dashboard?gender=female&minAge=30&sort=age`). Com isso:
+- os filtros continuam depois de um F5;
+- dá para compartilhar um link já filtrado;
+- ao voltar da página de detalhes, os filtros estão do mesmo jeito.
+
+Valores inválidos na URL (por exemplo, `?sort=banana`) são ignorados e substituídos pelo padrão.
+
+### Cache com React Query
+- A lista é buscada uma vez e compartilhada entre indicadores, gráficos e tabela, sem requisições duplicadas.
+- Os dados ficam em cache por 5 minutos (`staleTime`).
+- **A página de detalhes abre na hora:** o hook `useUser` procura o usuário na lista que já está em cache (`initialData`). Só faz uma requisição nova quando o link é aberto direto.
+- Em caso de erro, tenta mais uma vez. Num **404** (usuário inexistente) não tenta de novo, porque não adiantaria.
+
+### Tratamento de erros
+O `fetch` não gera erro sozinho em respostas 404 ou 500, então o `services/api.ts` confere `response.ok` e lança um `ApiError` com o status HTTP. Isso permite mostrar mensagens diferentes:
+- **API fora do ar:** "Não foi possível carregar os dados. Tente novamente mais tarde." com o botão "Tentar novamente";
+- **Usuário inexistente** (`/users/9999` ou `/users/abc`): "Usuário não encontrado", sem o botão de tentar de novo.
+
+### Estilos com CSS Modules, sem biblioteca de componentes
+Os componentes foram escritos do zero, com CSS Modules e variáveis CSS no `index.css`. Cada classe fica isolada no seu componente, e o layout é **mobile first**: o estilo base é o do celular, e as media queries adicionam colunas conforme a tela cresce. Os filtros usam `<select>` e `<input>` nativos, que no celular abrem o seletor do próprio sistema.
+
+### Gráfico de empresas mostra as 10 maiores
+A API tem **135 empresas diferentes**, e 81 delas têm só um funcionário. Um gráfico com 135 barras seria ilegível, então ele mostra as **10 empresas com mais funcionários**, em barras horizontais para que os nomes fiquem legíveis.
+
+### Indicadores e gráficos consideram todos os usuários
+Os cards e os gráficos mostram o panorama geral dos 208 funcionários. Os filtros afetam só a tabela, que mostra "Mostrando X de 208 funcionários".
+
+### Dados bancários: campo "Banco"
+A API **não informa o nome do banco**: o objeto `bank` traz `cardType`, `cardNumber`, `cardExpire`, `currency` e `iban`. O campo "Banco" exibe a bandeira do cartão (`cardType`, por exemplo Visa ou Mastercard). O número do cartão nunca aparece completo, só os 4 últimos dígitos: `•••• •••• •••• 5044`.
+
+### Data de nascimento formatada manualmente
+A API envia datas como `"1996-5-30"`, sem zero à esquerda. Esse formato não é ISO e o `new Date()` pode interpretá-lo de forma diferente em cada navegador (no Safari, pode dar data inválida). Por isso, a data é convertida para `30/05/1996` com manipulação de texto.
+
+### Carregamento sob demanda das páginas
+O Dashboard e a página de detalhes são carregados com `React.lazy`. O Chart.js, que é a biblioteca mais pesada, só é baixado ao entrar no Dashboard, e a tela de login abre mais rápido.
+
+### Acessibilidade
+- Labels ligados aos campos e mensagens de erro anunciadas por leitores de tela (`aria-invalid`, `role="alert"`);
+- Linhas da tabela acessíveis por teclado (Tab + Enter);
+- Gráficos com descrição textual (`aria-label`) dos dados;
+- Skeletons com aviso de "Carregando" para leitores de tela;
+- Animações desligadas para quem ativou "reduzir movimento" no sistema.
+
+### Commits
+O histórico segue o padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/) (`feat:`, `fix:`, `chore:`...), com um commit por etapa do desenvolvimento.
+
+## Possíveis melhorias
+
+- Testes automatizados (Vitest + Testing Library) para as funções de `utils/` e para os componentes;
+- Proteger as rotas do Dashboard e dos detalhes com um login simulado guardado na sessão;
+- Paginação ou virtualização da tabela, caso o volume de dados cresça;
+- Tema escuro.

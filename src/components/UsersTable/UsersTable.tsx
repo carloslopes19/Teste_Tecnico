@@ -23,17 +23,14 @@ export function UsersTable({ users }: UsersTableProps) {
       <table className={styles.table}>
         <thead>
           <tr>
-            <th>Foto</th>
-            <th>Nome</th>
-            <th>Username</th>
-            <th>Email</th>
-            <th>Telefone</th>
-            <th>Empresa</th>
-            <th>Cargo</th>
-            <th>Cidade</th>
-            <th>Estado</th>
-            <th>Sexo</th>
-            <th>Idade</th>
+            <th scope="col">Funcionário</th>
+            <th scope="col">Contato</th>
+            <th scope="col">Empresa</th>
+            <th scope="col">Localização</th>
+            <th scope="col">Sexo</th>
+            <th scope="col" className={styles.numeric}>
+              Idade
+            </th>
           </tr>
         </thead>
 
@@ -48,26 +45,53 @@ export function UsersTable({ users }: UsersTableProps) {
                 if (e.key === 'Enter') openUser(user.id)
               }}
             >
-              <td>
-                <img
-                  className={styles.avatar}
-                  src={user.image}
-                  alt={getFullName(user)}
-                  width={40}
-                  height={40}
-                  loading="lazy"
-                />
+              <td data-label="Funcionário">
+                <div className={styles.person}>
+                  <img
+                    className={styles.avatar}
+                    src={user.image}
+                    alt={getFullName(user)}
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                  />
+                  <div className={styles.stack}>
+                    <span className={styles.primary}>{getFullName(user)}</span>
+                    <span className={styles.secondary}>@{user.username}</span>
+                  </div>
+                </div>
               </td>
-              <td className={styles.name}>{getFullName(user)}</td>
-              <td>{user.username}</td>
-              <td>{user.email}</td>
-              <td>{user.phone}</td>
-              <td>{user.company.name}</td>
-              <td>{user.company.title}</td>
-              <td>{user.address.city}</td>
-              <td>{user.address.state}</td>
-              <td>{formatGender(user.gender)}</td>
-              <td>{user.age}</td>
+
+              <td data-label="Contato">
+                <div className={styles.stack}>
+                  <span>{user.email}</span>
+                  <span className={styles.secondary}>{user.phone}</span>
+                </div>
+              </td>
+
+              <td data-label="Empresa">
+                <div className={styles.stack}>
+                  <span>{user.company.name}</span>
+                  <span className={styles.secondary}>{user.company.title}</span>
+                </div>
+              </td>
+
+              <td data-label="Localização">
+                <div className={styles.stack}>
+                  <span>{user.address.city}</span>
+                  <span className={styles.secondary}>{user.address.state}</span>
+                </div>
+              </td>
+
+              <td data-label="Sexo">
+                <span className={`${styles.badge} ${styles[user.gender]}`}>
+                  {formatGender(user.gender)}
+                </span>
+              </td>
+
+              <td data-label="Idade" className={styles.numeric}>
+                {user.age}
+              </td>
             </tr>
           ))}
         </tbody>

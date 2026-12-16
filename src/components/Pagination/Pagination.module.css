@@ -1,0 +1,91 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pages {
+  display: none;
+  gap: 6px;
+  list-style: none;
+}
+
+.mobileInfo {
+  font-size: 0.875rem;
+  color: var(--cor-texto-suave);
+}
+
+.navButton,
+.pageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 36px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-branco);
+  color: var(--cor-texto);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.navButton {
+  padding: 0 12px;
+}
+
+.pageButton {
+  min-width: 36px;
+  padding: 0 8px;
+}
+
+.navButton:hover:not(:disabled),
+.pageButton:hover:not(.active) {
+  background: var(--cor-azul-claro);
+}
+
+.navButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.active {
+  background: var(--cor-azul);
+  border-color: var(--cor-azul);
+  color: var(--cor-branco);
+  cursor: default;
+}
+
+.navButton:focus-visible,
+.pageButton:focus-visible {
+  outline: 2px solid var(--cor-azul);
+  outline-offset: 2px;
+}
+
+.navLabel {
+  display: none;
+}
+
+/* tablet e desktop: mostra os números e o texto dos botões */
+@media (min-width: 600px) {
+  .pagination {
+    justify-content: center;
+  }
+
+  .pages {
+    display: flex;
+  }
+
+  .mobileInfo {
+    display: none;
+  }
+
+  .navLabel {
+    display: inline;
+  }
+}

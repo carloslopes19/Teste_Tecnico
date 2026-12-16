@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { Baby, Hourglass, Mars, Sigma, Users, Venus } from 'lucide-react'
 import { useUsers } from '@/hooks/useUsers'
 import { getUserStats } from '@/utils/stats'
@@ -14,6 +14,9 @@ import { ErrorState } from '@/components/ErrorState/ErrorState'
 import { DashboardSkeleton } from './DashboardSkeleton'
 import { useNavigate } from 'react-router'
 import { LogOut } from 'lucide-react'
+import { Pagination } from '@/components/Pagination/Pagination'
+import { paginate } from '@/utils/paginate'
+import type { UserFilters as Filters } from '@/types/filters'
 
 export default function Dashboard() {
 
@@ -35,6 +38,24 @@ export default function Dashboard() {
     () => getUniqueValues(users ?? [], (user) => user.address.state),
     [users],
   )
+
+const listRef = useRef<HTMLElement>(null)
+
+  const pagination = useMemo(
+    () => paginate(filteredUsers, filters.page),
+    [filteredUsers, filters.page],
+  )
+
+  // Qualquer mudança de filtro volta para a página 1
+  function handleFilterChange(changes: Partial<Filters>) {
+    setFilters({ ...changes, page: null })
+  }
+
+  // Troca de página e rola até o topo da tabela
+  function handlePageChange(page: number) {
+    setFilters({ page })
+    listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   if (isLoading) {
     return <DashboardSkeleton />
@@ -84,22 +105,30 @@ export default function Dashboard() {
         <h2 className={styles.subtitle}>Estatísticas</h2>
         <UserCharts users={users ?? []} />
       </section>
-   <section className={styles.listSection}>
+ <section className={styles.listSection} ref={listRef}>
         <h2 className={styles.subtitle}>Funcionários</h2>
 
         <UserFilters
           filters={filters}
-          onChange={setFilters}
+          onChange={handleFilterChange}
           onClear={clearFilters}
           companies={companies}
           states={states}
         />
 
         <p className={styles.resultCount} aria-live="polite">
-          Mostrando {filteredUsers.length} de {users?.length ?? 0} funcionários
+          {filteredUsers.length === 0
+            ? 'Nenhum funcionário encontrado'
+            : `Mostrando ${pagination.start}–${pagination.end} de ${filteredUsers.length} funcionários`}
         </p>
 
-        <UsersTable users={filteredUsers} />
+        <UsersTable users={pagination.items} />
+
+        <Pagination
+          currentPage={pagination.currentPage}
+          totalPages={pagination.totalPages}
+          onPageChange={handlePageChange}
+        />
       </section>
     </main>
   )

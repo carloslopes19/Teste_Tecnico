@@ -15,6 +15,7 @@ const filterParsers = {
   state: parseAsString.withDefault(''),
   sort: parseAsStringLiteral(SORT_FIELDS).withDefault('name'),
   order: parseAsStringLiteral(SORT_ORDERS).withDefault('asc'),
+  page: parseAsInteger.withDefault(1),
 }
 
 export function useUserFilters() {
